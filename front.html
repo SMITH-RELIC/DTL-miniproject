@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PRISM — Creative Art Showcase</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="web.css"/>
+</head>
+<body>
+
+  <!-- ░░░ CURSOR ░░░ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- ░░░ NOISE OVERLAY ░░░ -->
+  <div class="noise-overlay"></div>
+
+  <!-- ░░░ NAVBAR ░░░ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-black" href="#">
+        <span class="logo-text">PRISM</span>
+        <span class="logo-dot">●</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-3 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+          <li class="nav-item"><a class="nav-link nav-cta" href="#contact">Let's Talk</a></li>
+          <li class="nav-item"><a class="nav-link nav-login" href="#login">Sign In</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ░░░ HERO ░░░ -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="container-fluid px-4 h-100">
+      <div class="row h-100 align-items-center g-4">
+
+        <!-- LEFT: text -->
+        <div class="col-lg-5">
+          <div class="hero-eyebrow reveal-up" data-delay="0">
+            <span class="badge-pill">✦ Creative Studio 2025</span>
+          </div>
+          <h1 class="hero-title reveal-up" data-delay="100">
+            Art<br/>
+            <em>Beyond</em><br/>
+            <span class="title-outline">Limits.</span>
+          </h1>
+          <p class="hero-subtitle reveal-up" data-delay="200">
+            We craft bold visual experiences that shatter boundaries,
+            fuse color, motion and emotion into pure art.
+          </p>
+          <div class="hero-cta-group reveal-up" data-delay="300">
+            <a href="#work" class="btn btn-primary-custom">Explore Work</a>
+            <a href="#about" class="btn btn-ghost-custom">Our Story ↗</a>
+          </div>
+          <!-- Mini stats row -->
+          <div class="hero-mini-stats reveal-up" data-delay="400">
+            <div class="mini-stat">
+              <span class="mini-num">240+</span>
+              <span class="mini-label">Artworks</span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-num">58k</span>
+              <span class="mini-label">Followers</span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-num">14</span>
+              <span class="mini-label">Awards</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDDLE: card stack -->
+        <div class="col-lg-4 d-none d-lg-block">
+          <div class="hero-card-stack reveal-up" data-delay="200">
+            <div class="stack-card stack-card-back">
+              <div class="stack-img" style="background-image:url('3.jpg')"></div>
+              <span class="stack-label">Motion</span>
+            </div>
+            <div class="stack-card stack-card-mid">
+              <div class="stack-img" style="background-image:url('2.jpg')"></div>
+              <span class="stack-label">Painting</span>
+            </div>
+            <div class="stack-card stack-card-front" id="stackFront">
+              <div class="stack-img" style="background-image:url('1.jpg')"></div>
+              <span class="stack-label">Digital Art</span>
+              <div class="stack-badge">Featured ✦</div>
+            </div>
+            <div class="palette-strip">
+              <div class="palette-dot" style="background:#ff3cac"></div>
+              <div class="palette-dot" style="background:#ff6b35"></div>
+              <div class="palette-dot" style="background:#04e762"></div>
+              <div class="palette-dot" style="background:#00d4ff"></div>
+              <div class="palette-dot" style="background:#7209b7"></div>
+              <span class="palette-label">Studio Palette</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: orb + ticker + clock -->
+        <div class="col-lg-3 d-none d-lg-flex flex-column align-items-center gap-4">
+          <div class="hero-orb">
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-ring ring-3"></div>
+            <div class="orb-core"></div>
+          </div>
+          <div class="skill-ticker">
+            <div class="skill-ticker-track">
+              <span>Color Theory</span>
+              <span>Digital Illustration</span>
+              <span>Motion Design</span>
+              <span>Brand Identity</span>
+              <span>Photography</span>
+              <span>3D Art</span>
+              <span>Color Theory</span>
+              <span>Digital Illustration</span>
+              <span>Motion Design</span>
+              <span>Brand Identity</span>
+            </div>
+          </div>
+          <div class="hero-clock">
+            <span class="clock-time" id="heroTime">00:00</span>
+            <span class="clock-label">Studio Time · Pune</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ░░░ MARQUEE ░░░ -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span>Visual Art ✦</span>
+      <span>Motion Design ✦</span>
+      <span>Illustration ✦</span>
+      <span>Brand Identity ✦</span>
+      <span>Digital Prints ✦</span>
+      <span>3D Sculpture ✦</span>
+      <span>Photography ✦</span>
+      <span>Visual Art ✦</span>
+      <span>Motion Design ✦</span>
+      <span>Illustration ✦</span>
+      <span>Brand Identity ✦</span>
+      <span>Digital Prints ✦</span>
+      <span>3D Sculpture ✦</span>
+      <span>Photography ✦</span>
+    </div>
+  </div>
+
+  <!-- ░░░ WORK GRID ░░░ -->
+  <section class="work-section" id="work">
+    <div class="container-fluid px-4">
+      <div class="section-header reveal-up">
+        <span class="section-tag">Selected Work</span>
+        <h2 class="section-title">The <em>Gallery</em></h2>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar reveal-up" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="painting">Painting</button>
+        <button class="filter-btn" data-filter="digital">Digital</button>
+        <button class="filter-btn" data-filter="motion">Motion</button>
+        <button class="filter-btn" data-filter="photo">Photo</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <div class="gallery-card card-large reveal-card" data-category="digital">
+          <div class="card-inner" style="background-image: url('1.jpg'); background-size: cover; background-position: center;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Digital Art</span>
+            <h3 class="card-title">Solar Drift</h3>
+          </div>
+          <div class="card-hover-overlay">
+            <span>View Project ↗</span>
+          </div>
+        </div>
+
+        <div class="gallery-card reveal-card" data-category="painting">
+          <div class="card-inner" style="background-image: url('2.jpg'); background-size: cover; background-position: center;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Painting</span>
+            <h3 class="card-title">Violet Psalm</h3>
+          </div>
+          <div class="card-hover-overlay"><span>View Project ↗</span></div>
+        </div>
+
+        <div class="gallery-card reveal-card" data-category="motion">
+          <div class="card-inner" style="background-image: url('3.jpg'); background-size: cover; background-position: center;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Motion</span>
+            <h3 class="card-title">Tide Loop</h3>
+          </div>
+          <div class="card-hover-overlay"><span>View Project ↗</span></div>
+        </div>
+
+        <div class="gallery-card reveal-card" data-category="photo">
+          <div class="card-inner" style="background-image: url('4.jpg'); background-size: cover; background-position: center 20%; height: 300px;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Photography</span>
+            <h3 class="card-title">Neon Dusk</h3>
+          </div>
+          <div class="card-hover-overlay"><span>View Project ↗</span></div>
+        </div>
+
+        <div class="gallery-card card-wide reveal-card" data-category="digital">
+          <div class="card-inner" style="background-image: url('5.jpg'); background-size: cover; background-position: center;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Digital Art</span>
+            <h3 class="card-title">Emerald Epoch</h3>
+          </div>
+          <div class="card-hover-overlay"><span>View Project ↗</span></div>
+        </div>
+
+        <div class="gallery-card reveal-card" data-category="painting">
+          <div class="card-inner" style="background-image: url('6.jpg'); background-size: cover; background-position: center;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Painting</span>
+            <h3 class="card-title">Magenta Storm</h3>
+          </div>
+          <div class="card-hover-overlay"><span>View Project ↗</span></div>
+        </div>
+
+        <div class="gallery-card reveal-card" data-category="photo">
+          <div class="card-inner" style="background-image: url('7.jpg'); background-size: cover; background-position: center;">
+          </div>
+          <div class="card-meta">
+            <span class="card-cat">Photography</span>
+            <h3 class="card-title">Golden Hour</h3>
+          </div>
+          <div class="card-hover-overlay"><span>View Project ↗</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ STATS ░░░ -->
+  <section class="stats-section">
+    <div class="container-fluid px-4">
+      <div class="row g-0 stats-row">
+        <div class="col-6 col-md-3 stat-item reveal-up" data-delay="0">
+          <span class="stat-number" data-target="240">0</span><span class="stat-suffix">+</span>
+          <p class="stat-label">Artworks</p>
+        </div>
+        <div class="col-6 col-md-3 stat-item reveal-up" data-delay="100">
+          <span class="stat-number" data-target="58">0</span><span class="stat-suffix">k</span>
+          <p class="stat-label">Followers</p>
+        </div>
+        <div class="col-6 col-md-3 stat-item reveal-up" data-delay="200">
+          <span class="stat-number" data-target="14">0</span><span class="stat-suffix"></span>
+          <p class="stat-label">Awards Won</p>
+        </div>
+        <div class="col-6 col-md-3 stat-item reveal-up" data-delay="300">
+          <span class="stat-number" data-target="7">0</span><span class="stat-suffix">yr</span>
+          <p class="stat-label">Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ ABOUT ░░░ -->
+  <section class="about-section" id="about">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal-left">
+          <div class="about-visual">
+            <div class="about-blob-bg"></div>
+            <div class="about-img-wrap">
+              <div class="about-gradient-box">
+                <div class="about-inner-shape"></div>
+                <span class="about-label">Est. 2018</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal-right">
+          <span class="section-tag">About PRISM</span>
+          <h2 class="section-title">We see the world<br/><em>in full color.</em></h2>
+          <p class="about-text">
+            PRISM is an independent creative studio obsessed with the interplay of light, color, and human emotion. Born out of a small apartment studio in 2018, we've grown into a collective of painters, digital artists, and motion designers united by one belief — art should make you feel something.
+          </p>
+          <div class="about-tags">
+            <span class="tag">✦ Experimental</span>
+            <span class="tag">✦ Vibrant</span>
+            <span class="tag">✦ Emotional</span>
+            <span class="tag">✦ Bold</span>
+          </div>
+          <a href="#contact" class="btn btn-primary-custom mt-4">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ PROCESS ░░░ -->
+  <section class="process-section" id="process">
+    <div class="container-fluid px-4">
+      <div class="section-header reveal-up">
+        <span class="section-tag">How We Work</span>
+        <h2 class="section-title">The <em>Process</em></h2>
+      </div>
+      <div class="row g-4 process-row">
+        <div class="col-md-6 col-lg-3 reveal-up" data-delay="0">
+          <div class="process-card">
+            <div class="process-num">01</div>
+            <h4 class="process-title">Discover</h4>
+            <p class="process-desc">Deep dive into your vision, values, and the emotion you want your art to evoke.</p>
+            <div class="process-icon">◈</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal-up" data-delay="100">
+          <div class="process-card">
+            <div class="process-num">02</div>
+            <h4 class="process-title">Ideate</h4>
+            <p class="process-desc">Sketch, experiment, fail fast. Every masterpiece starts as a messy rough draft.</p>
+            <div class="process-icon">◉</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal-up" data-delay="200">
+          <div class="process-card">
+            <div class="process-num">03</div>
+            <h4 class="process-title">Create</h4>
+            <p class="process-desc">Layer by layer, pixel by pixel — we pour obsessive craft into every single detail.</p>
+            <div class="process-icon">◆</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal-up" data-delay="300">
+          <div class="process-card">
+            <div class="process-num">04</div>
+            <h4 class="process-title">Launch</h4>
+            <p class="process-desc">We send your art into the world with a story, a strategy, and a spark.</p>
+            <div class="process-icon">★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ CONTACT ░░░ -->
+  <section class="contact-section" id="contact">
+    <div class="contact-bg-blob"></div>
+    <div class="container-fluid px-4">
+      <div class="contact-inner reveal-up">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="contact-title">Got a project<br/><em>in mind?</em></h2>
+        <p class="contact-sub">Let's turn your ideas into something extraordinary.</p>
+        <div class="contact-form-wrap">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-input" placeholder="Your Name" id="inputName"/>
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-input" placeholder="Email Address" id="inputEmail"/>
+            </div>
+            <div class="col-12">
+              <textarea class="form-input form-textarea" placeholder="Tell us about your project..." id="inputMsg"></textarea>
+            </div>
+            <div class="col-12 text-center">
+              <button class="btn btn-primary-custom btn-send" id="sendBtn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-icon">→</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <span>✦ Message sent! We'll be in touch soon.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ LOGIN MODAL TRIGGER IN NAV (add to footer nav) ░░░ -->
+
+  <!-- ░░░ LOGIN / SIGNUP SECTION ░░░ -->
+  <section class="login-section" id="login">
+    <div class="login-bg-blob"></div>
+    <div class="login-bg-blob login-bg-blob2"></div>
+    <div class="container-fluid px-4">
+      <div class="login-wrapper reveal-up">
+
+        <!-- Section header -->
+        <div class="login-header">
+          <span class="section-tag">Member Access</span>
+          <h2 class="login-title">Join the <em>Studio</em></h2>
+          <p class="login-sub">Unlock exclusive drops, behind-the-scenes content and early access to new collections.</p>
+        </div>
+
+        <!-- Tab switcher -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+          <div class="auth-tab-slider" id="tabSlider"></div>
+        </div>
+
+        <!-- Card -->
+        <div class="auth-card">
+
+          <!-- ── LOGIN FORM ── -->
+          <form class="auth-form" id="loginForm" onsubmit="return false;">
+            <div class="auth-field-group">
+              <label class="auth-label">Email Address</label>
+              <div class="auth-input-wrap">
+                <span class="auth-icon">✉</span>
+                <input type="email" class="auth-input" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+              </div>
+              <span class="auth-error" id="loginEmailErr"></span>
+            </div>
+
+            <div class="auth-field-group">
+              <div class="auth-label-row">
+                <label class="auth-label">Password</label>
+                <a href="#" class="auth-forgot" id="forgotLink">Forgot password?</a>
+              </div>
+              <div class="auth-input-wrap">
+                <span class="auth-icon">⬡</span>
+                <input type="password" class="auth-input" id="loginPassword" placeholder="Enter your password" autocomplete="current-password"/>
+                <button type="button" class="auth-eye" id="loginEye" onclick="togglePwd('loginPassword','loginEye')">👁</button>
+              </div>
+              <span class="auth-error" id="loginPwdErr"></span>
+            </div>
+
+            <!-- Strength bar (shows on focus) -->
+            <div class="pwd-strength-wrap" id="loginStrengthWrap" style="display:none">
+              <div class="pwd-strength-bar"><div class="pwd-strength-fill" id="loginStrengthFill"></div></div>
+              <span class="pwd-strength-label" id="loginStrengthLabel">Weak</span>
+            </div>
+
+            <div class="auth-remember">
+              <label class="auth-checkbox-wrap">
+                <input type="checkbox" id="rememberMe"/>
+                <span class="auth-checkmark"></span>
+                <span class="auth-check-label">Keep me signed in</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom auth-submit-btn" id="loginBtn" onclick="handleLogin()">
+              <span class="btn-text" id="loginBtnText">Sign In</span>
+              <span class="btn-icon">→</span>
+            </button>
+
+            <div class="auth-divider"><span>or continue with</span></div>
+
+            <div class="auth-socials">
+              <button class="auth-social-btn" onclick="socialLogin('Google')">
+                <span>G</span> Google
+              </button>
+              <button class="auth-social-btn" onclick="socialLogin('Behance')">
+                <span>B</span> Behance
+              </button>
+              <button class="auth-social-btn" onclick="socialLogin('Apple')">
+                <span>⌘</span> Apple
+              </button>
+            </div>
+          </form>
+
+          <!-- ── SIGNUP FORM ── -->
+          <form class="auth-form" id="signupForm" style="display:none" onsubmit="return false;">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="auth-field-group">
+                  <label class="auth-label">First Name</label>
+                  <div class="auth-input-wrap">
+                    <span class="auth-icon">◈</span>
+                    <input type="text" class="auth-input" id="signupFirst" placeholder="Alex"/>
+                  </div>
+                  <span class="auth-error" id="signupFirstErr"></span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="auth-field-group">
+                  <label class="auth-label">Last Name</label>
+                  <div class="auth-input-wrap">
+                    <span class="auth-icon">◈</span>
+                    <input type="text" class="auth-input" id="signupLast" placeholder="Rivera"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="auth-field-group">
+              <label class="auth-label">Email Address</label>
+              <div class="auth-input-wrap">
+                <span class="auth-icon">✉</span>
+                <input type="email" class="auth-input" id="signupEmail" placeholder="you@example.com"/>
+              </div>
+              <span class="auth-error" id="signupEmailErr"></span>
+            </div>
+
+            <div class="auth-field-group">
+              <label class="auth-label">Password</label>
+              <div class="auth-input-wrap">
+                <span class="auth-icon">⬡</span>
+                <input type="password" class="auth-input" id="signupPassword" placeholder="Create a strong password" oninput="checkStrength(this.value,'signupStrengthFill','signupStrengthLabel','signupStrengthWrap')"/>
+                <button type="button" class="auth-eye" onclick="togglePwd('signupPassword',this)">👁</button>
+              </div>
+              <span class="auth-error" id="signupPwdErr"></span>
+            </div>
+
+            <!-- Password strength -->
+            <div class="pwd-strength-wrap" id="signupStrengthWrap" style="display:none">
+              <div class="pwd-strength-bar"><div class="pwd-strength-fill" id="signupStrengthFill"></div></div>
+              <span class="pwd-strength-label" id="signupStrengthLabel">Weak</span>
+            </div>
+
+            <!-- Password rules checklist -->
+            <ul class="pwd-rules" id="pwdRules">
+              <li id="rule-len"   class="rule">✗ At least 8 characters</li>
+              <li id="rule-upper" class="rule">✗ One uppercase letter</li>
+              <li id="rule-num"   class="rule">✗ One number</li>
+              <li id="rule-sym"   class="rule">✗ One special character</li>
+            </ul>
+
+            <div class="auth-field-group">
+              <label class="auth-label">Confirm Password</label>
+              <div class="auth-input-wrap">
+                <span class="auth-icon">⬡</span>
+                <input type="password" class="auth-input" id="signupConfirm" placeholder="Repeat your password"/>
+                <button type="button" class="auth-eye" onclick="togglePwd('signupConfirm',this)">👁</button>
+              </div>
+              <span class="auth-error" id="signupConfirmErr"></span>
+            </div>
+
+            <div class="auth-remember">
+              <label class="auth-checkbox-wrap">
+                <input type="checkbox" id="agreeTerms"/>
+                <span class="auth-checkmark"></span>
+                <span class="auth-check-label">I agree to the <a href="#" class="auth-link">Terms</a> &amp; <a href="#" class="auth-link">Privacy Policy</a></span>
+              </label>
+              <span class="auth-error" id="termsErr"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom auth-submit-btn" onclick="handleSignup()">
+              <span class="btn-text" id="signupBtnText">Create Account</span>
+              <span class="btn-icon">→</span>
+            </button>
+
+            <div class="auth-divider"><span>or continue with</span></div>
+            <div class="auth-socials">
+              <button class="auth-social-btn" onclick="socialLogin('Google')"><span>G</span> Google</button>
+              <button class="auth-social-btn" onclick="socialLogin('Behance')"><span>B</span> Behance</button>
+              <button class="auth-social-btn" onclick="socialLogin('Apple')"><span>⌘</span> Apple</button>
+            </div>
+          </form>
+
+          <!-- ── SUCCESS STATE ── -->
+          <div class="auth-success" id="authSuccess" style="display:none">
+            <div class="auth-success-icon">✦</div>
+            <h3 class="auth-success-title" id="authSuccessTitle">Welcome back!</h3>
+            <p class="auth-success-msg" id="authSuccessMsg">You're now signed in to PRISM Studio.</p>
+            <a href="#work" class="btn btn-primary-custom mt-3">Explore the Gallery →</a>
+          </div>
+
+        </div>
+        <!-- end auth-card -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ FOOTER ░░░ -->
+  <footer class="site-footer">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center">
+        <div class="col-md-4">
+          <span class="footer-brand">PRISM<span class="logo-dot">●</span></span>
+        </div>
+        <div class="col-md-4 text-center">
+          <p class="footer-copy">© 2025 PRISM Studio. All rights reserved.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div class="footer-socials">
+            <a href="#">IG</a>
+            <a href="#">TW</a>
+            <a href="#">BE</a>
+            <a href="#">LI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="web.js"></script>
+</body>
+</html>
